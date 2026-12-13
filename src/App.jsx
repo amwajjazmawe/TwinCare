@@ -68,6 +68,7 @@ function App() {
   })
   const [appointmentModalOpen, setAppointmentModalOpen] = useState(false)
   const [editingAppointment, setEditingAppointment] = useState(null)
+  const [deletingAppointment, setDeletingAppointment] = useState(null)
   const [appointmentDraft, setAppointmentDraft] = useState({ title: '', provider: '', date: '', time: '', notes: '', child: '' })
   const nav = [['בית', 'home'], ['האכלות', 'bottle'], ['יומן תורים', 'calendar'], ['תזכורות', 'bell']]
 
@@ -187,7 +188,7 @@ function App() {
   function saveAppointment(event) {
     event.preventDefault()
     const appointmentTime = new Date(`${appointmentDraft.date}T${appointmentDraft.time}`)
-    if (!appointmentDraft.title.trim() || !appointmentDraft.provider.trim() || !appointmentDraft.date || !appointmentDraft.time || !appointmentDraft.child || Number.isNaN(appointmentTime.getTime())) {
+    if (!appointmentDraft.title.trim() || !appointmentDraft.date || !appointmentDraft.time || !appointmentDraft.child || Number.isNaN(appointmentTime.getTime())) {
       showMessage('יש למלא את כל שדות החובה ולבחור תאריך ושעה תקינים.')
       return
     }
@@ -214,14 +215,20 @@ function App() {
   }
 
   function deleteAppointment(appointment) {
-    if (!window.confirm(`למחוק את התור "${appointment.title}"?`)) return
+    setDeletingAppointment(appointment)
+  }
+
+  function confirmDeleteAppointment() {
+    if (!deletingAppointment) return
+    const appointment = deletingAppointment
     const updatedAppointments = appointments.filter((item) => item.id !== appointment.id)
     try {
       localStorage.setItem('twincare:appointments', JSON.stringify(updatedAppointments))
       setAppointments(updatedAppointments)
-      showMessage('התור נמחק.')
+      setDeletingAppointment(null)
+      showMessage('???? ????.')
     } catch (error) {
-      showMessage(`מחיקת התור נכשלה: ${error instanceof Error ? error.message : 'שגיאה לא ידועה'}`)
+      showMessage('מחיקת תור? ?????: ' + (error instanceof Error ? error.message : '????? ?? ?????'))
     }
   }
 
@@ -271,11 +278,11 @@ function App() {
               const childLabel = appointment.child === 'both' ? 'אליאס ואליאן' : twins.find((twin) => twin.id === appointment.child)?.name
               return <article className="appointment-card saved-appointment" key={appointment.id}>
                 <div className="appointment-date"><b>{date.toLocaleDateString('he-IL', { day: '2-digit' })}</b><span>{date.toLocaleDateString('he-IL', { month: 'short' })}</span></div>
-                <div className="appointment-info"><b>{appointment.title}</b><span>{appointment.provider}</span><small><Icon name="clock" size={13}/> {appointment.time} <i/> עבור {childLabel}</small>{appointment.notes && <p className="appointment-notes">{appointment.notes}</p>}</div>
+                <div className="appointment-info"><b>{appointment.title}</b>{appointment.provider && <span>{appointment.provider}</span>}<small><Icon name="clock" size={13}/> {appointment.time} <i/> עבור {childLabel}</small>{appointment.notes && <p className="appointment-notes">{appointment.notes}</p>}</div>
                 <span className="upcoming-tag">{daysUntil < 0 ? 'עבר' : daysUntil === 0 ? 'היום' : `בעוד ${daysUntil} ימים`}</span>
-                <div className="appointment-actions"><button type="button" onClick={() => openAppointmentForm(appointment)}>עריכה</button><button type="button" onClick={() => deleteAppointment(appointment)}>מחיקה</button></div>
+                <div className="appointment-actions"><button type="button" onClick={() => openAppointmentForm(appointment)}>{'\u05e2\u05e8\u05d9\u05db\u05ea \u05ea\u05d5\u05e8'}</button><button type="button" onClick={() => deleteAppointment(appointment)}>{'\u05de\u05d7\u05d9\u05e7\u05ea \u05ea\u05d5\u05e8'}</button></div>
               </article>
-            }) : <div className="appointment-card demo-appointment"><div className="appointment-date"><b>28</b><span>יוני</span></div><div className="appointment-info"><b>בדיקת רופא ילדים</b><span>ד״ר לוי · מרפאת ילדים</span><small><Icon name="clock" size={13}/> 09:30 <i/> עבור אליאס ואליאן</small></div><span className="upcoming-tag">בעוד 4 ימים</span></div>}
+            }) : null}
             {active === nav[2][0] && displayedAppointments.length === 0 && <p className="appointment-empty">עדיין לא נשמרו תורים. אפשר להוסיף תור חדש.</p>}
             {active === nav[0][0] && <button className="panel-footer" onClick={() => setActive(nav[2][0])}>לכל התורים <Icon name="chevron" size={16}/></button>}
           </section></div>}
@@ -291,7 +298,7 @@ function App() {
         <h2 id="appointment-modal-title">{editingAppointment ? 'עריכת תור' : 'הוספת תור'}</h2>
         <form onSubmit={saveAppointment}>
           <label>כותרת התור<input autoFocus required maxLength={100} value={appointmentDraft.title} onChange={(event) => setAppointmentDraft((current) => ({ ...current, title: event.target.value }))} placeholder="למשל: בדיקת רופא ילדים"/></label>
-          <label>שם הרופא או המרפאה<input required maxLength={100} value={appointmentDraft.provider} onChange={(event) => setAppointmentDraft((current) => ({ ...current, provider: event.target.value }))} placeholder="שם הרופא או המרפאה"/></label>
+          <label>שם הרופא או המרפאה<input maxLength={100} value={appointmentDraft.provider} onChange={(event) => setAppointmentDraft((current) => ({ ...current, provider: event.target.value }))} placeholder="שם הרופא או המרפאה"/></label>
           <div className="appointment-form-row">
             <label>תאריך<input type="date" required value={appointmentDraft.date} onChange={(event) => setAppointmentDraft((current) => ({ ...current, date: event.target.value }))}/></label>
             <label>שעה<input type="time" required value={appointmentDraft.time} onChange={(event) => setAppointmentDraft((current) => ({ ...current, time: event.target.value }))}/></label>
@@ -302,6 +309,7 @@ function App() {
         </form>
       </section>
     </div>}
+    {deletingAppointment && <div className="modal-backdrop" role="presentation"><section className="feeding-modal delete-appointment-modal" role="alertdialog" aria-modal="true" aria-labelledby="delete-appointment-title"><h2 id="delete-appointment-title">{'\u05de\u05d7\u05d9\u05e7\u05ea \u05ea\u05d5\u05e8'}</h2><p>{'\u05dc\u05de\u05d7\u05d5\u05e7 \u05d0\u05ea \u05d4\u05ea\u05d5\u05e8'} ?{deletingAppointment.title}?? </p><div className="appointment-form-actions"><button type="button" className="appointment-cancel" onClick={() => setDeletingAppointment(null)}>{'\u05d1\u05d9\u05d8\u05d5\u05dc'}</button><button type="button" className="modal-submit delete-confirm" onClick={confirmDeleteAppointment}>{'\u05de\u05d7\u05d9\u05e7\u05d4'}</button></div></section></div>}
     {message && <div className="toast" role="status">{message}</div>}
   </div>
 }
