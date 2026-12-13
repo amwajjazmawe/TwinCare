@@ -65,3 +65,60 @@ body{background:#f9f8ff}
 .cloud-state{max-width:550px;margin:12vh auto;padding:30px;background:#fff;border:1px solid #efedf6;border-radius:20px;box-shadow:0 10px 36px #695c9b12;text-align:center;color:#55596d}.cloud-state h1{margin:0 0 8px;font-size:22px}.cloud-state p{font-size:12px;line-height:1.7;color:#898b9d}.cloud-state button{margin-top:12px;border:0;border-radius:10px;background:#8178d1;color:#fff;padding:10px 18px;font:inherit;cursor:pointer}@media(max-width:480px){.auth-shell{padding:14px}.auth-card{padding:28px 20px}.auth-baby-mark{top:22px;left:18px}}
 .sign-out{border:1px solid #ebe9f2;border-radius:8px;background:#fff;color:#85879a;padding:6px 9px;font:inherit;font-size:10px;cursor:pointer}.sign-out:hover{background:#f7f6ff;color:#655bd0}
 .auth-form .remember-session{display:flex;align-items:center;justify-content:flex-start;gap:8px;color:#777a8d;font-size:11px;cursor:pointer}.auth-form .remember-session input{width:16px;height:16px;margin:0;accent-color:#8178d1;cursor:pointer}
+
+/* Make the twin cards easier to read and use on narrow screens. */
+@media(max-width:600px){
+  .feeding-section .twin-grid{display:flex;flex-direction:column;align-items:stretch;gap:16px}
+  .feeding-section .twin-grid>.twin-card{flex:0 0 auto;width:100%;max-width:none;padding:18px 17px 16px;border-radius:18px}
+  .card-top{padding-bottom:14px}
+  .baby-info{gap:10px}
+  .baby-avatar{width:42px;height:42px;border-radius:15px;font-size:18px}
+  .baby-info h3{font-size:16px}
+  .baby-info p{font-size:11px}
+  .last-feed{padding:14px 1px 12px}
+  .feed-label{font-size:12px;gap:8px}
+  .feed-icon{width:28px;height:28px}
+  .feed-time{font-size:25px}
+  .feed-time span{font-size:11px;margin-right:7px}
+  .next-feed{padding:12px 13px;margin-bottom:13px}
+  .next-label{font-size:12px;gap:6px}
+  .next-time{font-size:18px}
+  .next-time small{display:inline;font-size:10px;margin-right:6px}
+  .progress-ring{width:40px;height:40px;font-size:11px}
+  .interval-control{font-size:12px;margin-bottom:12px}
+  .interval-control select{max-width:150px;padding:8px 10px;font-size:12px}
+  .feeding-history{padding-top:10px;margin-bottom:12px}
+  .feeding-history summary{font-size:12px;padding:3px 0}
+  .history-entry{padding:9px 2px}
+  .history-datetime b,.history-datetime>span{font-size:11px}
+  .history-actions{gap:8px}
+  .history-actions button{min-height:36px;padding:7px 12px;font-size:11px}
+  .add-feed{height:46px;font-size:13px}
+}
+
+@media(max-width:380px){
+  .feeding-section .twin-grid>.twin-card{padding-inline:14px}
+  .feed-time{font-size:23px}
+  .next-label{font-size:11px}
+  .next-time{font-size:17px}
+}
+
+.view-heading{margin-bottom:22px}
+.view-heading h1{margin:0;color:#3b3e53;font-size:27px;font-weight:650;letter-spacing:-.4px}
+.lower-grid.single-panel{grid-template-columns:minmax(0,1fr)}
+@media(max-width:780px){.view-heading{margin-bottom:18px}.view-heading h1{font-size:22px}}
+
+.saved-appointment{flex-wrap:wrap}
+.appointment-notes{margin:2px 0 0;color:#85879a;font-size:10px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.appointment-actions{display:flex;justify-content:flex-end;gap:7px;width:100%;padding-top:7px;border-top:1px solid #f1eef6}
+.appointment-actions button{border:1px solid #ebe8f4;border-radius:8px;background:#fff;color:#7770c8;padding:6px 11px;font:inherit;font-size:10px;cursor:pointer}
+.appointment-actions button:last-child{color:#c8798d;border-color:#f3e1e6}
+.appointment-empty{margin:8px 0 14px;color:#9294a5;font-size:12px}
+.appointment-modal{max-height:calc(100vh - 36px);overflow-y:auto;text-align:right}
+.appointment-modal form{gap:12px}
+.appointment-form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.appointment-form-actions{display:flex;gap:9px;margin-top:3px}
+.appointment-form-actions button{flex:1}
+.appointment-cancel{height:42px;border:1px solid #e8e5f1;border-radius:12px;background:#fff;color:#7770c8;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.appointments-panel .add-appointment{min-height:36px;padding:7px 10px;font-size:11px}
+@media(max-width:480px){.appointment-modal{padding:22px 18px}.appointment-form-row{gap:8px}.saved-appointment .upcoming-tag{margin-right:auto}}
